@@ -342,6 +342,10 @@ A FastAPI backend platform powered by SQLAlchemy, Redis caching, Alembic & Docke
 <br/><br/>
 
 <a href="https://linkedin.com/in/SubhankarDey01">
+<img src="https://img.shields.io/badge/PREFERABLE%20FOR%20COLLABORATION-LINKEDIN-0077B5?style=for-the-badge&labelColor=0d1117" alt="Preferable for collaboration: LinkedIn" />
+</a>
+<br/><br/>
+<a href="https://linkedin.com/in/SubhankarDey01">
 <img src="https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
 </a>
 
