@@ -247,17 +247,17 @@ An AI co-writer built with Python, FastAPI, Gemini API & Docker that remembers y
 </td>
 <td width="50%" align="center" valign="top">
 
-### 🌦️ WeatherXpose
+### 🛡️ SkillProof
 
-<img src="https://placehold.co/500x180/0d1117/00f5ff?text=WEATHERXPOSE" width="100%" alt="WeatherXpose"/>
+<img src="https://placehold.co/500x180/0d1117/00f5ff?text=SKILL+PROOF" width="100%" alt="SkillProof"/>
 
-**WEATHER BIG DATA ANALYTICS PLATFORM**
+**AI DEVELOPER VERIFICATION & TALENT MATCHING PLATFORMf**
 
-A FastAPI backend platform powered by SQLAlchemy, Redis caching, Alembic & Docker for multi-source weather analytics and verification.
+An end-to-end FastAPI, React & SQLite platform that transforms public GitHub metadata and resumes into verified skill fingerprints to match students with top opportunities and hackathon teammates.
 
 <br/>
 
-<a href="https://github.com/Subhankar803/WeatherXpose">
+<a href="https://github.com/sunithkonar5-a11y/Team-ZigZag.git">
 <img src="https://img.shields.io/badge/VIEW_PROJECT-00E5FF?style=for-the-badge&logo=github&logoColor=black" />
 </a>
 
