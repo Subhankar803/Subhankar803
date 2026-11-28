@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050816,40:6C63FF,100:00E5FF&height=240&section=header&text=SUBHANKAR%20DEY&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=DATA%20%SCIENTIST%20%7C%20%PYTHON%20%2B%20FASTAPI%20DEVELOPER%20%7C%20AI%2FML%20%2B%20FULL%20STACK%20DEVELOPER&descSize=13&descAlignY=58&descColor=00E5FF" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050816,40:6C63FF,100:00E5FF&height=240&section=header&text=SUBHANKAR%20DEY&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=DATA%20%SCIENTIST%20%7C%20%PIPELINE%20ENGINEER%20%7C%20%PYTHON%20%2B%20FASTAPI%20DEVELOPER%20%7C%20AI%2FML%20%2B%20FULL%20STACK%20DEVELOPER&descSize=13&descAlignY=58&descColor=00E5FF" width="100%" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1000&color=00E5FF&center=true&vCenter=true&width=750&lines=Python+%26+FastAPI+Developer;Data+Scientist+%26+AI+%2F+ML+%2B+Full+Stack+Web+Developer;1x+Hackathon+Winner+%E2%80%A2+Team:+Zig+Zag;Always+Learning+%26+Shipping+Real+Projects!" alt="Typing SVG" />
 
 <br/>
 
-<img src="https://img.shields.io/badge/STATUS-ONLINE-00E5FF?style=for-the-badge&logo=statuspage&logoColor=white" />
-<img src="https://img.shields.io/badge/FOCUS-BACKEND%20%26%20AI%2FML-8A2BE2?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/MINDSET-ALWAYS%20BUILDING-00D68F?style=for-the-badge&logo=rocket&logoColor=white" />
+<img src="https://img.shields.io/badge/STATUS-ACTIVE-00E5FF?style=for-the-badge&logo=statuspage&logoColor=white" />
+<img src="https://img.shields.io/badge/FOCUS-DATA%20SCIENCE%20%26%20AI%2FML-8A2BE2?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/MINDSET-PROBLEM%20SOLVER-00D68F?style=for-the-badge&logo=rocket&logoColor=white" />
 
 <br/><br/>
 
