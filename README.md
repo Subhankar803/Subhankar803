@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050816,40:6C63FF,100:00E5FF&height=240&section=header&text=SUBHANKAR%20DEY&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=PYTHON%20%26%20FASTAPI%20DEVELOPER%20%7C%20AI%2FML%20BUILDER%20%7C%20FULL%20STACK%20EXPLORER&descSize=13&descAlignY=58&descColor=00E5FF" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050816,40:6C63FF,100:00E5FF&height=240&section=header&text=SUBHANKAR%20DEY&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=DATA%20%SCIENTIST%20%7C%20%PYTHON%20%2B%20FASTAPI%20DEVELOPER%20%7C%20AI%2FML%20%2B%20FULL%20STACK%20DEVELOPER&descSize=13&descAlignY=58&descColor=00E5FF" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1000&color=00E5FF&center=true&vCenter=true&width=750&lines=Python+%26+FastAPI+Developer;AI+%2F+ML+%26+Data+Analytics+Builder;Full+Stack+Web+Developer;Hackathon+Builder+%E2%80%A2+Crazy+Build+2026;Always+Learning+%26+Shipping+Real+Projects!" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1000&color=00E5FF&center=true&vCenter=true&width=750&lines=Python+%26+FastAPI+Developer;Data+Scientist+%26+AI+%2F+ML+%2B+Full+Stack+Web+Developer;1x+Hackathon+Winner+%E2%80%A2+Team:+Zig+Zag;Always+Learning+%26+Shipping+Real+Projects!" alt="Typing SVG" />
 
 <br/>
 
