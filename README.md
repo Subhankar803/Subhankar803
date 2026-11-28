@@ -104,7 +104,7 @@ Interests:
 
 ### 🎨 Frontend & Design
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=html,css,react,tailwindcss,figma&theme=dark&perline=7" />
+<img src="https://go-skill-icons.vercel.app/api/icons?i=html,css,react,nodejs,tailwindcss,figma&theme=dark&perline=7" />
 
 </td>
 </tr>
