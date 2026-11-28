@@ -220,37 +220,7 @@ alt="Most Used Languages" />
 
 <div align="center">
 
-# ◈ 08 — CODING ACTIVITY
-
-<sub>REAL-TIME DEVELOPMENT INSIGHTS • POWERED BY WAKATIME</sub>
-
-<br/>
-
-<img src="https://img.shields.io/badge/POWERED_BY-WAKATIME-00E5FF?style=for-the-badge&logo=wakatime&logoColor=white" />
-
-<br/><br/>
-
-<!--START_SECTION:waka-->
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Subhankar803/Subhankar803/main/assets/wakatime-dashboard.svg"
-       width="100%"
-       alt="WakaTime Coding Analytics Dashboard"/>
-</div>
-
-<!--END_SECTION:waka-->
-
-<br/>
-
-<sub>Automatically updated through GitHub Actions.</sub>
-
-</div>
-
----
-
-<div align="center">
-
-# ◈ 09 — FEATURED PROJECTS
+# ◈ 08 — FEATURED PROJECTS
 
 <sub>SELECTED BUILDS • AI SYSTEMS • FULL-STACK APPLICATIONS</sub>
 
@@ -345,7 +315,7 @@ Task management system featuring team leader & member dashboards, role-based acc
 
 <div align="center">
 
-# ◈ 10 — MY DIGITAL UNIVERSE
+# ◈ 9 — MY DIGITAL UNIVERSE
 
 <sub>CREATIVITY • TECHNOLOGY • IMAGINATION</sub>
 
@@ -365,7 +335,7 @@ Task management system featuring team leader & member dashboards, role-based acc
 
 <div align="center">
 
-# ◈ 11 — ESTABLISH CONNECTION
+# ◈ 10 — ESTABLISH CONNECTION
 
 <sub>LET'S CONNECT • COLLABORATE • CREATE</sub>
 
@@ -403,7 +373,7 @@ Task management system featuring team leader & member dashboards, role-based acc
 
 <div align="center">
 
-# ◈ 12 — PROFILE ANALYTICS
+# ◈ 11 — PROFILE ANALYTICS
 
 <sub>YOUR VISIT MAKES THIS PROFILE MORE ALIVE</sub>
 
@@ -417,7 +387,7 @@ Task management system featuring team leader & member dashboards, role-based acc
 
 <div align="center">
 
-# ◈ 13 — END OF TRANSMISSION
+# ◈ 12 — END OF TRANSMISSION
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5FF,50:6C63FF,100:050816&height=140&section=footer" width="100%" />
 
