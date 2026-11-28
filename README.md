@@ -34,7 +34,7 @@
 
 ```yaml
 Name: Subhankar Dey
-Role: Backend & AI/ML Developer
+Role: Backend, AI/ML Developer & Data Scientist
 Focus: Python, FastAPI & Full Stack Development
 Hackathons: Crazy Build 2026 (Talking Rabbitt)
 
