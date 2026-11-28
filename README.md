@@ -97,14 +97,14 @@ Interests:
 
 ### ⚡ Programming Languages
 
-<img src="https://skillicons.dev/icons?i=python,java,c,js&theme=dark" />
+<img src="https://go-skill-icons.vercel.app/api/icons?i=python,java,c,js,go&theme=dark&perline=7" />
 
 </td>
 <td width="50%" align="center" valign="top">
 
 ### 🎨 Frontend & Design
 
-<img src="https://skillicons.dev/icons?i=html,css,react,figma&theme=dark" />
+<img src="https://go-skill-icons.vercel.app/api/icons?i=html,css,react,tailwindcss,figma&theme=dark&perline=7" />
 
 </td>
 </tr>
@@ -113,14 +113,14 @@ Interests:
 
 ### ⚙️ Backend, AI/ML & Databases
 
-<img src="https://skillicons.dev/icons?i=fastapi,django,flask,pytorch,tensorflow,sklearn,mysql,mongodb,sqlite&theme=dark" />
+<img src="https://go-skill-icons.vercel.app/api/icons?i=fastapi,django,flask,pytorch,tensorflow,sklearn,postgresql,mysql,mongodb,sqlite,pandas,numpy,matplotlib,seaborn&theme=dark&perline=7" />
 
 </td>
 <td width="50%" align="center" valign="top">
 
 ### 🛠️ Tools & Platforms
 
-<img src="https://skillicons.dev/icons?i=git,github,gitlab,docker,postman,redis,ps&theme=dark" />
+<img src="https://skills.syvixor.com/api/icons?i=git,github,gitlab,docker,postman,uvicorn,xampp,redis,powerbi,ps&theme=dark&perline=5" />
 
 </td>
 </tr>
