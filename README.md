@@ -283,17 +283,17 @@ Crazy Build 2026 hackathon project — ingest spreadsheets, generate KPI charts 
 </td>
 <td width="50%" align="center" valign="top">
 
-### 🧩 Hackathon Management System
+### 🌦️ WeatherXpose
 
-<img src="https://placehold.co/500x180/0d1117/8A2BE2?text=HACKATHON+SYSTEM" width="100%" alt="Hackathon Management System"/>
+<img src="https://placehold.co/500x180/0d1117/8A2BE2?text=WEATHER+XPOSE" width="100%" alt="Weather Xpose"/>
 
-**ROLE-BASED TEAM & TASK PLATFORM**
+**WEATHER BIG DATA ANALYTICS PLATFORM**
 
-Task management system featuring team leader & member dashboards, role-based access, and authentication using FastAPI & MySQL.
+A FastAPI backend platform powered by SQLAlchemy, Redis caching, Alembic & Docker for multi-source weather analytics and verification.
 
 <br/>
 
-<a href="https://github.com/Subhankar803/Hackthon-Management-System">
+<a href="https://github.com/Subhankar803/WeatherXpose.git">
 <img src="https://img.shields.io/badge/VIEW_PROJECT-00E5FF?style=for-the-badge&logo=github&logoColor=black" />
 </a>
 
