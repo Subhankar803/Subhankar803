@@ -34,33 +34,33 @@
 
 ```yaml
 Name: Subhankar Dey
-Role: Backend, AI/ML Developer & Data Scientist
-Focus: Python, FastAPI & Full Stack Development
-Hackathons: Crazy Build 2026 (Talking Rabbitt)
+Role: Backend, AI/ML Developer, Data Scientist & Pipeline management
+Focus: Data Science & Full Stack Development
 
 Currently_Learning:
-  - FastAPI & Scalable Backend Architecture
+  - Data Science & Scalable Backend Architecture
   - Generative AI, LLMs & Tool Calling
   - Machine Learning & Big Data Analytics
 
 Currently_Building:
   - Story Wave (AI Narrative Co-Writer)
-  - WeatherXpose (Big Data Analytics Backend)
+  - WeatherXpose (Big Data Analytics Fullstack Web Application)
+  - Developer's World (Application For Developer's And Students, Still Under Progress)
   - Full-Stack & AI Hackathon Projects
 
 Interests:
+  - Data Engineering
   - Backend Engineering
   - Artificial Intelligence
-  - Data Visualization
-  - Innovation & Hackathons
+  - Innovation & Real World Problem Solving
 ```
 
 - 🐍 Building scalable APIs and backends with **Python** & **FastAPI**.
-- 🤖 Creating AI-powered tools like **Story Wave** and **Talking Rabbitt**.
-- 📊 Exploring **Machine Learning**, **PyTorch**, **TensorFlow** & **Data Analytics**.
+- 🤖 Creating AI-powered tools like **Story Wave**, **Talking Rabbitt** & **Skill Proof(Team-ZigZag)**.
+- 📊 Exploring **Machine Learning**, **PyTorch**, **TensorFlow** & **Data Engineering**.
 - 🌐 Wiring full-stack apps with **React**, **SQLAlchemy**, **MySQL**, **MongoDB** & **Docker**.
 - 🌱 Always learning new architectures and shipping real-world projects.
-- 🤝 Open to collaborating on **Python**, **AI/ML**, and **Full-Stack** builds.
+- 🤝 Open to collaborating on **Python**, **AI/ML**, **Data Engineering**, **Pipeline Engineering** and **Full-Stack** builds.
 
 </td>
 <td width="40%" align="center" valign="middle">
