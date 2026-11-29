@@ -12,6 +12,12 @@
 
 <br/><br/>
 
+<a href="https://subhankar803.github.io/portfolio/">
+<img src="https://img.shields.io/badge/EXPLORE%20PORTFOLIO-subhankar803.github.io-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=00E5FF&labelColor=050816" alt="Explore My Portfolio" />
+</a>
+
+<br/><br/>
+
 <img src="https://komarev.com/ghpvc/?username=Subhankar803&label=PROFILE%20VISITORS&color=00E5FF&style=flat-square" />
 
 </div>
@@ -321,7 +327,7 @@ A FastAPI backend platform powered by SQLAlchemy, Redis caching, Alembic & Docke
 
 <br/><br/>
 
-<img src="./3d-city.gif" width="100%" alt="Animated 3D Neon City" />
+<img src="./digital-universe-2.jpg" width="100%" alt="My Digital Universe" />
 
 <br/>
 
