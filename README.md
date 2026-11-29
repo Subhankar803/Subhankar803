@@ -327,7 +327,15 @@ A FastAPI backend platform powered by SQLAlchemy, Redis caching, Alembic & Docke
 
 <br/><br/>
 
-<img src="./digital-universe-2.jpg" width="100%" alt="My Digital Universe" />
+<a href="https://subhankar803.github.io/Subhankar803/universe/">
+<img src="./digital-universe-3d.gif" width="100%" alt="Animated 3D Digital Universe — Click to Explore in Interactive 3D" />
+</a>
+
+<br/><br/>
+
+<a href="https://subhankar803.github.io/Subhankar803/universe/">
+<img src="https://img.shields.io/badge/LAUNCH%20INTERACTIVE%203D%20UNIVERSE-%E2%86%92-00E5FF?style=for-the-badge&labelColor=050816" alt="Launch Interactive 3D Digital Universe" />
+</a>
 
 <br/>
 
