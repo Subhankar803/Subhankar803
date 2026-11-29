@@ -13,7 +13,7 @@
 <br/><br/>
 
 <a href="https://subhankar803.github.io/portfolio/">
-<img src="https://img.shields.io/badge/EXPLORE%20PORTFOLIO-subhankar803.github.io-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=00E5FF&labelColor=050816" alt="Explore My Portfolio" />
+<img src="./portfolio-cta.svg" width="92%" alt="Explore My Interactive Portfolio and Case Studies" />
 </a>
 
 <br/><br/>
