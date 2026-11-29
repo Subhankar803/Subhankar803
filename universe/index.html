@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhankar Dey — 3D Digital Universe</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --cyan: #00e5ff;
+      --purple: #6c63ff;
+      --violet: #a855f7;
+      --green: #00d68f;
+      --glass: rgba(9, 13, 28, 0.76);
+      --border: rgba(0, 229, 255, 0.28);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #111633 0%, #050816 70%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top HUD */
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .brand-pill, .nav-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-primary {
+      color: #050816;
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.6);
+    }
+
+    /* Bottom Camera Bar */
+    .hud-bottom {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+      z-index: 10;
+    }
+
+    .cam-btn {
+      appearance: none;
+      border: 1px solid rgba(108, 99, 255, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cam-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .cam-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(108, 99, 255, 0.32));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+    }
+
+    .hint-badge {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(5, 8, 22, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      padding: 5px 14px;
+      pointer-events: none;
+      z-index: 9;
+      white-space: nowrap;
+    }
+
+    /* Side Inspector Drawer */
+    .drawer {
+      position: fixed;
+      top: 84px;
+      right: 16px;
+      width: min(360px, calc(100vw - 32px));
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+      background: rgba(9, 13, 28, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      z-index: 12;
+      transform: translateX(120%);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .drawer-close {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .drawer-body {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(108, 99, 255, 0.2);
+      border: 1px solid rgba(108, 99, 255, 0.45);
+      color: #c7d2fe;
+    }
+
+    .proj-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .proj-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .proj-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .proj-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .fallback {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 20;
+      background: #050816;
+    }
+
+    @media (max-width: 680px) {
+      .brand-sub { display: none; }
+      .hint-badge { display: none; }
+      .hud-top { flex-wrap: wrap; }
+      .drawer { top: auto; bottom: 86px; max-height: 55vh; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <header class="hud-top">
+    <div class="brand-pill">
+      <span class="pulse-dot"></span>
+      <div>
+        <div class="brand-title">SUBHANKAR DEY • 3D DIGITAL UNIVERSE</div>
+        <div class="brand-sub">DATA SCIENTIST • PIPELINE &amp; AI/ML ENGINEER</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn-link btn-secondary" href="https://github.com/Subhankar803" target="_blank" rel="noopener">← GitHub</a>
+      <a class="btn-link btn-primary" href="https://subhankar803.github.io/portfolio/" target="_blank" rel="noopener">Explore Portfolio →</a>
+    </div>
+  </header>
+
+  <div class="hint-badge">Drag to orbit • Scroll to zoom • Click any holographic screen to inspect</div>
+
+  <nav class="hud-bottom" aria-label="Camera Presets">
+    <button class="cam-btn active" data-view="overview">Overview</button>
+    <button class="cam-btn" data-view="0">Tech Arsenal</button>
+    <button class="cam-btn" data-view="1">Pipelines</button>
+    <button class="cam-btn" data-view="2">Neural Core</button>
+    <button class="cam-btn" data-view="3">Analytics</button>
+    <button class="cam-btn" data-view="4">Projects</button>
+    <button class="cam-btn" id="btn-orbit">Auto-Orbit: ON</button>
+  </nav>
+
+  <aside class="drawer" id="inspector-drawer" aria-live="polite">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-tag" id="drawer-tag">SYSTEM MODULE</div>
+        <h2 class="drawer-title" id="drawer-title">Hologram</h2>
+      </div>
+      <button class="drawer-close" id="drawer-close" aria-label="Close panel">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="fallback" id="webgl-fallback">
+    <div>
+      <h2 style="color:#00E5FF;margin-bottom:10px;">WebGL Unavailable</h2>
+      <p style="color:#94A3B8;max-width:440px;margin:0 auto 18px;">
+        Your browser or device blocked WebGL 3D rendering. You can still explore Subhankar's full portfolio and projects directly.
+      </p>
+      <a class="btn-link btn-primary" href="https://subhankar803.github.io/portfolio/">Open Portfolio →</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const container = document.getElementById("canvas-container");
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    } catch (err) {
+      document.getElementById("webgl-fallback").style.display = "flex";
+      throw err;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x040714);
+    scene.fog = new THREE.FogExp2(0x050816, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 180);
+    camera.position.set(0, 4.3, 13.6);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 24;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minPolarAngle = 0.25;
+    controls.target.set(0, 2.0, -0.8);
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.45;
+
+    // Lighting matching cyber-neon palette
+    scene.add(new THREE.AmbientLight(0x6c63ff, 0.55));
+    const cyanLight = new THREE.PointLight(0x00e5ff, 42, 35, 1.5);
+    cyanLight.position.set(-4.5, 5.2, 2.5);
+    scene.add(cyanLight);
+
+    const purpleLight = new THREE.PointLight(0x8b5cf6, 42, 35, 1.5);
+    purpleLight.position.set(4.5, 5.2, 2.5);
+    scene.add(purpleLight);
+
+    const rimLight = new THREE.DirectionalLight(0x00e5ff, 0.9);
+    rimLight.position.set(0, 10, -10);
+    scene.add(rimLight);
+
+    // 1. Deep space starfield & nebula motes
+    function createStarLayer(count, spread, size, colorHex, opacity) {
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const r = spread * (0.35 + 0.65 * Math.random());
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i * 3 + 1] = r * Math.cos(phi);
+        pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        color: colorHex,
+        size,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      return new THREE.Points(geo, mat);
+    }
+
+    const starsWhite = createStarLayer(2200, 68, 0.14, 0xdbeafe, 0.85);
+    const starsCyan = createStarLayer(450, 42, 0.22, 0x00e5ff, 0.7);
+    const starsPurple = createStarLayer(450, 44, 0.24, 0x8b5cf6, 0.65);
+    scene.add(starsWhite, starsCyan, starsPurple);
+
+    // 2. Futuristic Sanctuary Platform & Walkway (matching digital-universe-2.jpg)
+    const deckGroup = new THREE.Group();
+    scene.add(deckGroup);
+
+    const deckMat = new THREE.MeshStandardMaterial({
+      color: 0x090f24,
+      metalness: 0.88,
+      roughness: 0.2,
+    });
+
+    const mainDisc = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.7, 0.28, 72), deckMat);
+    mainDisc.position.y = -0.14;
+    deckGroup.add(mainDisc);
+
+    // Outer wing deck ring
+    const outerRing = new THREE.Mesh(
+      new THREE.RingGeometry(6.6, 8.6, 72),
+      new THREE.MeshStandardMaterial({
+        color: 0x070b1a,
+        metalness: 0.85,
+        roughness: 0.28,
+        side: THREE.DoubleSide,
+      })
+    );
+    outerRing.rotation.x = -Math.PI / 2;
+    outerRing.position.y = -0.22;
+    deckGroup.add(outerRing);
+
+    // Glowing cyan + purple base rings
+    const ringCyan = new THREE.Mesh(
+      new THREE.TorusGeometry(5.65, 0.045, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff })
+    );
+    ringCyan.rotation.x = Math.PI / 2;
+    ringCyan.position.y = 0.03;
+    deckGroup.add(ringCyan);
+
+    const ringPurple = new THREE.Mesh(
+      new THREE.TorusGeometry(6.35, 0.03, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0x7c3aed })
+    );
+    ringPurple.rotation.x = Math.PI / 2;
+    ringPurple.position.y = 0.01;
+    deckGroup.add(ringPurple);
+
+    // Foreground walkway bridge extending toward camera
+    const walkway = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.22, 8.5), deckMat);
+    walkway.position.set(0, -0.13, 9.2);
+    deckGroup.add(walkway);
+
+    // Walkway neon rail trims
+    [-1.38, 1.38].forEach((xPos, idx) => {
+      const railColor = idx === 0 ? 0x00e5ff : 0x8b5cf6;
+      const rail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.06, 0.55, 8.2),
+        new THREE.MeshStandardMaterial({
+          color: 0x16213e,
+          metalness: 0.9,
+          roughness: 0.2,
+          emissive: railColor,
+          emissiveIntensity: 0.35,
+        })
+      );
+      rail.position.set(xPos, 0.24, 9.1);
+      deckGroup.add(rail);
+    });
+
+    // Subtle radial grid on platform
+    const gridHelper = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0x00e5ff, 0x3b2d7a);
+    gridHelper.position.y = 0.008;
+    gridHelper.material.transparent = true;
+    gridHelper.material.opacity = 0.22;
+    deckGroup.add(gridHelper);
+
+    // 3. Central Floating Holographic Neural Polyhedron
+    const coreGroup = new THREE.Group();
+    coreGroup.position.set(0, 1.65, -0.2);
+    scene.add(coreGroup);
+
+    const coreWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.62, 1),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.72 })
+    );
+    coreGroup.add(coreWire);
+
+    const coreInner = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.32, 0),
+      new THREE.MeshStandardMaterial({
+        color: 0x6c63ff,
+        emissive: 0x00e5ff,
+        emissiveIntensity: 0.85,
+        roughness: 0.15,
+        metalness: 0.5,
+      })
+    );
+    coreGroup.add(coreInner);
+
+    const orbitRing1 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.95, 0.014, 12, 80),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.65 })
+    );
+    orbitRing1.rotation.x = Math.PI / 3;
+    coreGroup.add(orbitRing1);
+
+    const orbitRing2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.12, 0.012, 12, 80),
+      new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 })
+    );
+    orbitRing2.rotation.y = Math.PI / 3;
+    coreGroup.add(orbitRing2);
+
+    // 4. Screen Data & Live Canvas Texture Generators
+    const screenSpecs = [
+      {
+        id: 0,
+        tag: "MODULE 01 • TECH ARSENAL",
+        title: "Core Languages & Frameworks",
+        accent: "#00E5FF",
+        secondary: "#38BDF8",
+        angle: -0.96,
+        camPos: new THREE.Vector3(-2.1, 2.55, 1.15),
+        lookAt: new THREE.Vector3(-4.1, 2.3, -2.85),
+        drawerHTML: `
+          <p>Full-spectrum engineering stack spanning backend APIs, data pipelines, machine learning, and modern frontends.</p>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PyTorch</span>
+            <span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Pandas &amp; NumPy</span>
+            <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span>
+            <span class="chip">Docker</span><span class="chip">Redis</span><span class="chip">React</span>
+          </div>
+          <a class="proj-card" href="https://subhankar803.github.io/portfolio/" target="_blank" rel="noopener">
+            <strong>View Full Skill Matrix →</strong>
+            <span>Explore detailed stack proficiency &amp; certifications on portfolio</span>
+          </a>
+        `,
+      },
+      {
+        id: 1,
+        tag: "MODULE 02 • DATA PIPELINES",
+        title: "Big Data & Real-Time Streams",
+        accent: "#00E5FF",
+        secondary: "#22D3EE",
+        angle: -0.48,
+        camPos: new THREE.Vector3(-1.05, 2.55, 0.65),
+        lookAt: new THREE.Vector3(-2.35, 2.3, -4.3),
+        drawerHTML: `
+          <p>Designing high-throughput ingestion pipelines, Redis-cached analytics APIs, and automated ETL workflows.</p>
+          <div class="chip-row">
+            <span class="chip">FastAPI Async</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span>
+            <span class="chip">Redis Caching</span><span class="chip">Power BI</span><span class="chip">Pipeline Automation</span>
+          </div>
+          <a class="proj-card" href="https://github.com/Subhankar803/WeatherXpose" target="_blank" rel="noopener">
+            <strong>WeatherXpose Platform →</strong>
+            <span>Multi-source national weather ingestion, verification &amp; analytics backend</span>
+          </a>
+        `,
+      },
+      {
+        id: 2,
+        tag: "MODULE 03 • NEURAL CORE",
+        title: "Subhankar Dey — AI & System Identity",
+        accent: "#00E5FF",
+        secondary: "#8B5CF6",
+        angle: 0.0,
+        camPos: new THREE.Vector3(0, 2.55, 0.9),
+        lookAt: new THREE.Vector3(0, 2.35, -4.9),
+        drawerHTML: `
+          <p><strong>Data Scientist • Pipeline Engineer • Python &amp; FastAPI Developer • 1× Hackathon Winner (Team Zig Zag)</strong></p>
+          <p style="margin-top:8px;">Building intelligent AI co-writers, conversational BI engines, and production backend architectures.</p>
+          <div class="chip-row">
+            <span class="chip">Generative AI</span><span class="chip">LLM Tool Calling</span><span class="chip">Backend Systems</span>
+          </div>
+          <a class="proj-card" href="https://subhankar803.github.io/portfolio/" target="_blank" rel="noopener">
+            <strong>Open Interactive Portfolio →</strong>
+            <span>subhankar803.github.io/portfolio/</span>
+          </a>
+          <a class="proj-card" href="https://linkedin.com/in/SubhankarDey01" target="_blank" rel="noopener">
+            <strong>Connect on LinkedIn (Preferable) →</strong>
+            <span>linkedin.com/in/SubhankarDey01</span>
+          </a>
+        `,
+      },
+      {
+        id: 3,
+        tag: "MODULE 04 • ANALYTICS & ML",
+        title: "Forecasting & Predictive Modeling",
+        accent: "#A78BFA",
+        secondary: "#EC4899",
+        angle: 0.48,
+        camPos: new THREE.Vector3(1.05, 2.55, 0.65),
+        lookAt: new THREE.Vector3(2.35, 2.3, -4.3),
+        drawerHTML: `
+          <p>Turning raw datasets into executive insights, anomaly alerts, and regression forecasts with grounded LLM tool calling.</p>
+          <div class="chip-row">
+            <span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Matplotlib &amp; Seaborn</span>
+            <span class="chip">KPI Modeling</span><span class="chip">Anomaly Detection</span>
+          </div>
+          <a class="proj-card" href="https://github.com/Subhankar803/Talking_Rabbitt" target="_blank" rel="noopener">
+            <strong>Talking Rabbitt — Conversational BI →</strong>
+            <span>Upload spreadsheets, auto-generate KPIs &amp; chat with your data</span>
+          </a>
+        `,
+      },
+      {
+        id: 4,
+        tag: "MODULE 05 • FEATURED BUILDS",
+        title: "Production & Hackathon Projects",
+        accent: "#A855F7",
+        secondary: "#00E5FF",
+        angle: 0.96,
+        camPos: new THREE.Vector3(2.1, 2.55, 1.15),
+        lookAt: new THREE.Vector3(4.1, 2.3, -2.85),
+        drawerHTML: `
+          <p>Explore flagship repositories built across AI systems, developer platforms, and big-data backends:</p>
+          <a class="proj-card" href="https://github.com/Subhankar803/Story_Wave" target="_blank" rel="noopener">
+            <strong>🌊 Story Wave</strong>
+            <span>AI narrative co-writer (Python, FastAPI, Gemini API, Docker)</span>
+          </a>
+          <a class="proj-card" href="https://github.com/sunithkonar5-a11y/Team-ZigZag.git" target="_blank" rel="noopener">
+            <strong>🛡️ SkillProof (Team Zig Zag)</strong>
+            <span>AI developer verification &amp; talent matching (FastAPI, React, SQLite)</span>
+          </a>
+          <a class="proj-card" href="https://github.com/Subhankar803/Talking_Rabbitt" target="_blank" rel="noopener">
+            <strong>🐇 Talking Rabbitt</strong>
+            <span>Conversational AI BI dashboard (Crazy Build 2026)</span>
+          </a>
+          <a class="proj-card" href="https://github.com/Subhankar803/WeatherXpose" target="_blank" rel="noopener">
+            <strong>🌦️ WeatherXpose</strong>
+            <span>Big Data weather analytics backend (FastAPI, SQLAlchemy, Redis)</span>
+          </a>
+        `,
+      },
+    ];
+
+    function drawScreenCanvas(spec, ctx, w, h, time) {
+      ctx.clearRect(0, 0, w, h);
+
+      // Translucent glass card background
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "rgba(8, 16, 38, 0.86)");
+      bg.addColorStop(1, "rgba(21, 14, 48, 0.86)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle holographic grid
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 48) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < h; gy += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      // Outer glowing frame
+      ctx.strokeStyle = spec.accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+
+      // Header bar
+      ctx.fillStyle = spec.accent;
+      ctx.font = "bold 18px Segoe UI, sans-serif";
+      ctx.fillText(spec.tag, 32, 46);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 28px Segoe UI, sans-serif";
+      ctx.fillText(spec.title, 32, 82);
+
+      // Divider
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(32, 98);
+      ctx.lineTo(w - 32, 98);
+      ctx.stroke();
+
+      if (spec.id === 0) {
+        // Animated Radar Polygon + Tech Grid
+        const cx = 240, cy = 320, maxR = 135;
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.28)";
+        for (let ring = 1; ring <= 4; ring++) {
+          ctx.beginPath();
+          for (let k = 0; k <= 6; k++) {
+            const a = (k / 6) * Math.PI * 2 - Math.PI / 2;
+            const r = (ring / 4) * maxR;
+            const px = cx + Math.cos(a) * r;
+            const py = cy + Math.sin(a) * r;
+            k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        for (let k = 0; k <= 6; k++) {
+          const a = (k / 6) * Math.PI * 2 - Math.PI / 2;
+          const r = maxR * (0.72 + 0.16 * Math.sin(time * 1.8 + k));
+          const px = cx + Math.cos(a) * r;
+          const py = cy + Math.sin(a) * r;
+          k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.fillStyle = "rgba(0, 229, 255, 0.22)";
+        ctx.fill();
+        ctx.strokeStyle = "#00E5FF";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const skills = ["Python / FastAPI", "PyTorch / TensorFlow", "Pandas / NumPy / ML", "PostgreSQL / MongoDB", "Docker / Redis", "React / Tailwind"];
+        skills.forEach((label, idx) => {
+          const y = 165 + idx * 58;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          ctx.fillRect(430, y, 400, 42);
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(430, y, 400, 42);
+          ctx.fillStyle = "#E2E8F0";
+          ctx.font = "bold 20px Segoe UI, sans-serif";
+          ctx.fillText(label, 450, y + 28);
+        });
+      } else if (spec.id === 1) {
+        // Dual Waveform & Pipeline Stream
+        for (let wave = 0; wave < 2; wave++) {
+          const baseY = wave === 0 ? 225 : 410;
+          ctx.beginPath();
+          for (let x = 40; x <= w - 40; x += 8) {
+            const norm = (x - 40) / (w - 80);
+            const env = Math.sin(norm * Math.PI);
+            const y = baseY + Math.sin(norm * 14 - time * (2.2 + wave)) * 55 * env + Math.cos(norm * 6 + time) * 18;
+            x === 40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = wave === 0 ? "#00E5FF" : "#38BDF8";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "18px Segoe UI, sans-serif";
+        ctx.fillText("STREAM THROUGHPUT • REDIS CACHE • ASYNC INGESTION", 40, 520);
+      } else if (spec.id === 2) {
+        // Center Hero Neural Mesh
+        const nodes = [
+          [160, 240], [180, 420], [340, 175], [370, 320], [340, 465],
+          [530, 200], [560, 345], [520, 470], [720, 260], [730, 400],
+        ];
+        const edges = [
+          [0,2],[0,3],[1,3],[1,4],[2,3],[3,4],[2,5],[3,5],[3,6],[4,6],[4,7],[5,6],[6,7],[5,8],[6,8],[6,9],[7,9],[8,9],
+        ];
+        edges.forEach(([a, b], idx) => {
+          const [x1, y1] = nodes[a], [x2, y2] = nodes[b];
+          const g = ctx.createLinearGradient(x1, y1, x2, y2);
+          g.addColorStop(0, "#00E5FF");
+          g.addColorStop(1, "#8B5CF6");
+          ctx.strokeStyle = g;
+          ctx.globalAlpha = 0.45 + 0.35 * Math.sin(time * 2 + idx);
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        nodes.forEach(([nx, ny], idx) => {
+          const r = 9 + 2.5 * Math.sin(time * 2.5 + idx);
+          ctx.beginPath();
+          ctx.arc(nx, ny, r, 0, Math.PI * 2);
+          ctx.fillStyle = idx > 5 ? "#A855F7" : "#00E5FF";
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+        ctx.fillStyle = "#00E5FF";
+        ctx.font = "bold 20px Segoe UI, sans-serif";
+        ctx.fillText("CLICK TO INSPECT PROFILE & PORTFOLIO", 250, 525);
+      } else if (spec.id === 3) {
+        // Animated Violet/Pink Bars & Trend Area
+        const barCount = 14;
+        for (let b = 0; b < barCount; b++) {
+          const bx = 56 + b * 56;
+          const bh = 90 + 135 * (0.5 + 0.5 * Math.sin(time * 1.9 + b * 0.55));
+          const by = 485 - bh;
+          const bgGrad = ctx.createLinearGradient(bx, by, bx, 485);
+          bgGrad.addColorStop(0, "#EC4899");
+          bgGrad.addColorStop(1, "#6C63FF");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(bx, by, 34, bh);
+        }
+        ctx.fillStyle = "#E2E8F0";
+        ctx.font = "18px Segoe UI, sans-serif";
+        ctx.fillText("PREDICTIVE FORECASTING • ANOMALY DETECTION", 56, 525);
+      } else if (spec.id === 4) {
+        // Project Cards Grid
+        const projs = [
+          ["Story Wave", "AI Co-Writer • FastAPI + Gemini"],
+          ["SkillProof", "Developer Verification • Team Zig Zag"],
+          ["Talking Rabbitt", "Conversational BI • Crazy Build 2026"],
+          ["WeatherXpose", "Weather Big Data • Redis + SQLAlchemy"],
+        ];
+        projs.forEach(([title, sub], idx) => {
+          const y = 135 + idx * 96;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+          ctx.fillRect(42, y, w - 84, 78);
+          ctx.strokeStyle = idx % 2 === 0 ? "#00E5FF" : "#A855F7";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(42, y, w - 84, 78);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 24px Segoe UI, sans-serif";
+          ctx.fillText(title, 66, y + 34);
+          ctx.fillStyle = "#94A3B8";
+          ctx.font = "18px Segoe UI, sans-serif";
+          ctx.fillText(sub, 66, y + 62);
+        });
+      }
+
+      // Moving holographic scanline
+      const scanY = ((time * 90) % (h - 24)) + 12;
+      ctx.fillStyle = "rgba(0, 229, 255, 0.08)";
+      ctx.fillRect(12, scanY, w - 24, 6);
+    }
+
+    // Build curved 3D holographic screens in an arc
+    const screenMeshes = [];
+    const screenUpdaters = [];
+    const ARC_RADIUS = 5.05;
+    const PANEL_ARC = 0.42;
+    const PANEL_HEIGHT = 2.65;
+
+    screenSpecs.forEach((spec) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 896;
+      canvas.height = 560;
+      const ctx = canvas.getContext("2d");
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.minFilter = THREE.LinearFilter;
+
+      // Curved cylinder segment facing inward toward (0, y, 0)
+      const thetaStart = Math.PI - spec.angle - PANEL_ARC / 2;
+      const geo = new THREE.CylinderGeometry(
+        ARC_RADIUS,
+        ARC_RADIUS,
+        PANEL_HEIGHT,
+        32,
+        1,
+        true,
+        thetaStart,
+        PANEL_ARC
+      );
+
+      // Flip UVs horizontally on inner side so text reads left-to-right from viewer
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) {
+        uv.setX(i, 1 - uv.getX(i));
+      }
+      uv.needsUpdate = true;
+
+      const mat = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        opacity: 0.94,
+        side: THREE.DoubleSide,
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = 2.25;
+      mesh.userData = { spec };
+      scene.add(mesh);
+
+      // Pedestal glowing trim under each screen
+      const podX = Math.sin(spec.angle) * ARC_RADIUS;
+      const podZ = -Math.cos(spec.angle) * ARC_RADIUS;
+      const pod = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.14, 0.25),
+        new THREE.MeshBasicMaterial({ color: spec.id < 3 ? 0x00e5ff : 0x8b5cf6 })
+      );
+      pod.position.set(podX, 0.12, podZ);
+      pod.rotation.y = -spec.angle;
+      scene.add(pod);
+
+      screenMeshes.push(mesh);
+      screenUpdaters.push({ spec, ctx, canvas, texture });
+    });
+
+    // Camera transition state
+    let flyActive = false;
+    const targetCamPos = new THREE.Vector3();
+    const targetLookAt = new THREE.Vector3();
+    const overviewCamPos = new THREE.Vector3(0, 4.3, 13.6);
+    const overviewLookAt = new THREE.Vector3(0, 2.0, -0.8);
+
+    const drawer = document.getElementById("inspector-drawer");
+    const drawerTag = document.getElementById("drawer-tag");
+    const drawerTitle = document.getElementById("drawer-title");
+    const drawerBody = document.getElementById("drawer-body");
+    const camButtons = Array.from(document.querySelectorAll(".cam-btn[data-view]"));
+    const orbitBtn = document.getElementById("btn-orbit");
+
+    function setActiveBtn(viewKey) {
+      camButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === String(viewKey));
+      });
+    }
+
+    function focusView(viewKey) {
+      setActiveBtn(viewKey);
+      if (viewKey === "overview") {
+        targetCamPos.copy(overviewCamPos);
+        targetLookAt.copy(overviewLookAt);
+        flyActive = true;
+        drawer.classList.remove("open");
+        return;
+      }
+      const spec = screenSpecs[Number(viewKey)];
+      if (!spec) return;
+      targetCamPos.copy(spec.camPos);
+      targetLookAt.copy(spec.lookAt);
+      flyActive = true;
+      controls.autoRotate = false;
+      orbitBtn.textContent = "Auto-Orbit: OFF";
+
+      drawerTag.textContent = spec.tag;
+      drawerTitle.textContent = spec.title;
+      drawerBody.innerHTML = spec.drawerHTML;
+      drawer.classList.add("open");
+    }
+
+    camButtons.forEach((btn) => {
+      btn.addEventListener("click", () => focusView(btn.dataset.view));
+    });
+
+    orbitBtn.addEventListener("click", () => {
+      controls.autoRotate = !controls.autoRotate;
+      orbitBtn.textContent = controls.autoRotate ? "Auto-Orbit: ON" : "Auto-Orbit: OFF";
+    });
+
+    document.getElementById("drawer-close").addEventListener("click", () => {
+      drawer.classList.remove("open");
+    });
+
+    // Raycast click & hover on holographic screens
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      flyActive = false;
+    });
+
+    renderer.domElement.addEventListener("pointermove", (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(screenMeshes, false);
+      renderer.domElement.style.cursor = hits.length > 0 ? "pointer" : "grab";
+    });
+
+    renderer.domElement.addEventListener("pointerup", (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return; // Was a drag, not a click
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(screenMeshes, false);
+      if (hits.length > 0) {
+        const spec = hits[0].object.userData.spec;
+        focusView(spec.id);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    let lastDraw = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Rotate central neural polyhedron & orbital rings
+      coreWire.rotation.y = t * 0.45;
+      coreWire.rotation.x = Math.sin(t * 0.4) * 0.25;
+      coreInner.rotation.y = -t * 0.7;
+      orbitRing1.rotation.z = t * 0.6;
+      orbitRing2.rotation.z = -t * 0.5;
+      coreGroup.position.y = 1.65 + Math.sin(t * 1.4) * 0.1;
+
+      // Drift background star layers slowly
+      starsCyan.rotation.y = t * 0.018;
+      starsPurple.rotation.y = -t * 0.014;
+
+      // Smoothly fly camera when preset or screen is clicked
+      if (flyActive) {
+        camera.position.lerp(targetCamPos, 0.07);
+        controls.target.lerp(targetLookAt, 0.08);
+        if (camera.position.distanceTo(targetCamPos) < 0.04) {
+          flyActive = false;
+        }
+      }
+
+      // Redraw holographic screen textures at ~24 fps for smooth animations + low CPU
+      if (t - lastDraw > 0.042) {
+        lastDraw = t;
+        for (const item of screenUpdaters) {
+          drawScreenCanvas(item.spec, item.ctx, item.canvas.width, item.canvas.height, t);
+          item.texture.needsUpdate = true;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
