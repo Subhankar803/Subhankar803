@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="122" viewBox="0 0 860 122">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="55%" stop-color="#0F132B"/>
+      <stop offset="100%" stop-color="#191136"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#6C63FF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#6C63FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main card -->
+  <rect x="2" y="2" width="856" height="118" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.8"/>
+
+  <!-- Subtle top cyber glow line -->
+  <rect x="40" y="2" width="780" height="2" rx="1" fill="url(#topHighlight)"/>
+
+  <!-- Decorative ambient glows -->
+  <circle cx="80" cy="61" r="65" fill="#00E5FF" opacity="0.04"/>
+  <circle cx="760" cy="61" r="75" fill="#6C63FF" opacity="0.09"/>
+
+  <!-- Left accent bar -->
+  <rect x="22" y="22" width="4" height="78" rx="2" fill="url(#borderGrad)"/>
+
+  <!-- Live status indicator -->
+  <circle cx="44" cy="30" r="4.5" fill="#00D68F" filter="url(#cyanGlow)">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="58" y="34"
+        fill="#00E5FF"
+        font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="11"
+        font-weight="700"
+        letter-spacing="1.6">
+    PORTFOLIO SPOTLIGHT • OPEN TO ROLES &amp; COLLABORATION
+  </text>
+
+  <!-- Main recruiter-focused heading -->
+  <text x="40" y="67"
+        fill="#FFFFFF"
+        font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="22"
+        font-weight="700">
+    Explore My Interactive Portfolio &amp; Case Studies
+  </text>
+
+  <!-- Value proposition subline -->
+  <text x="40" y="93"
+        fill="#94A3B8"
+        font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="13"
+        font-weight="400">
+    Live AI/ML demos, architectures &amp; resume — subhankar803.github.io/portfolio
+  </text>
+
+  <!-- CTA Button glow halo -->
+  <rect x="633" y="30" width="202" height="62" rx="13" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.55">
+    <animate attributeName="opacity" values="0.25;0.8;0.25" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- CTA Button -->
+  <rect x="637" y="34" width="194" height="54" rx="11" fill="url(#btnGrad)"/>
+
+  <text x="734" y="66"
+        fill="#050816"
+        text-anchor="middle"
+        font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="14"
+        font-weight="800"
+        letter-spacing="0.8">
+    VISIT PORTFOLIO →
+  </text>
+</svg>
