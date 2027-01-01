@@ -103,14 +103,14 @@ Interests:
 
 ### ⚡ Programming Languages
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=python,java,c,js,go&theme=dark&perline=7" />
+<img src="https://skill-icons-cf.cfkami.workers.dev/api/icons?i=python,java,c,js,go&theme=dark&perline=7" />
 
 </td>
 <td width="50%" align="center" valign="top">
 
 ### 🎨 Frontend & Design
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=html,css,react,nodejs,tailwindcss,figma&theme=dark&perline=7" />
+<img src="https://skill-icons-cf.cfkami.workers.dev/api/icons?i=html,css,react,nodejs,tailwindcss,figma&theme=dark&perline=7" />
 
 </td>
 </tr>
@@ -119,7 +119,7 @@ Interests:
 
 ### ⚙️ Backend, AI/ML & Databases
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=fastapi,django,flask,pytorch,tensorflow,sklearn,postgresql,mysql,mongodb,sqlite,pandas,numpy,matplotlib,seaborn&theme=dark&perline=7" />
+<img src="https://skill-icons-cf.cfkami.workers.dev/api/icons?i=fastapi,django,flask,pytorch,tensorflow,sklearn,postgresql,mysql,mongodb,sqlite,pandas,numpy,matplotlib,seaborn&theme=dark&perline=7" />
 
 </td>
 <td width="50%" align="center" valign="top">
